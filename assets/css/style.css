@@ -496,6 +496,23 @@ footer .copy{margin-top:0;padding:22px 0 30px;border-top:1px solid #ffffff1c;dis
 @media(max-width:960px){.steps .step:last-child:nth-child(odd){grid-column:1/-1;justify-self:center;width:50%}}
 @keyframes hfloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
 @media(max-width:600px){.svstage{place-items:center end;padding-right:16px}.svstage .ocard{justify-self:end}}
+/* ===== secciones con fondo Negro IOP: elementos en blanco y verde ===== */
+/* Inicio: servicios */
+body:not(.pp) section#servicios{background:var(--ink);color:#fff}
+body:not(.pp) #servicios .kick,body:not(.pp) #servicios h2{color:#fff}
+body:not(.pp) #servicios .card{background:#242424;border-color:#ffffff1f}
+body:not(.pp) #servicios .card h3,body:not(.pp) #servicios .card .n{color:#fff}
+body:not(.pp) #servicios .card p{color:#c4c4bf}
+body:not(.pp) #servicios .card:hover{background:var(--green);border-color:var(--green);box-shadow:0 30px 56px #00000080}
+body:not(.pp) #servicios .card:hover p{color:#e3f4ec}
+body:not(.pp) #servicios .card:after,body:not(.pp) #servicios .card:before{background:#fff}
+/* Productos: cotizador */
+.cot{background:var(--ink);color:#fff}.cot h2,.cot .kick{color:#fff}.cot p{color:#cfcfca}
+.cot .qlist li{color:#fff}.cot .qlist li:before{background:#fff}
+#cot{color:var(--ink)}
+/* Clientes: otras marcas */
+.cchips{background:var(--ink);color:#fff}.cchips h2,.cchips .kick{color:#fff}
+.cchips .chips b{border-color:#ffffff33;color:#fff}.cchips .chips b:hover{border-color:var(--green);background:var(--green);color:#fff}
 /* ===== tarjetas blancas con marco punteado ===== */
 .dz{position:absolute;inset:12px;border:2px dashed #0B664F66;border-radius:22px;pointer-events:none;z-index:1}
 .slide .stage,.cstage{background:#fff}
