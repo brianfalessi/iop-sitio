@@ -475,6 +475,19 @@ footer .copy{margin-top:0;padding:22px 0 30px;border-top:1px solid #ffffff1c;dis
 .hint-s .ht{display:none}
 @media(hover:none),(max-width:960px){.hint-s .hd{display:none}.hint-s .ht{display:inline}.hang{-webkit-mask:linear-gradient(90deg,#000 86%,transparent);mask:linear-gradient(90deg,#000 86%,transparent)}}
 @media(max-width:700px){footer .copy{padding-bottom:84px}.hint-s{border-radius:18px;line-height:1.35}}
+/* ===== hero en celular: título, subtítulo, exhibidores, "Confían en IOP", botones ===== */
+@media(max-width:960px){
+ .hero{min-height:0;--sh:clamp(340px,46svh,400px)}
+ .hero .hero-grid{align-content:start;grid-auto-rows:min-content;row-gap:0;gap:0}
+ .hero .hcopy{display:contents}
+ .hero .kick{order:1;justify-self:start}
+ .hero h1{order:2;line-height:1.22;margin:12px 0 10px}
+ .hero h1 .hl{line-height:1.55;padding:.05em .24em .09em}
+ .hero p.sub{order:3;margin:0 0 16px}
+ .hero .hstage{order:4;margin:0}
+ .hero .trust{order:5;margin:6px 0 0}
+ .hero .cta{order:6;margin-top:22px}
+}
 /* ===== tarjetas blancas con marco punteado ===== */
 .dz{position:absolute;inset:12px;border:2px dashed #0B664F66;border-radius:22px;pointer-events:none;z-index:1}
 .slide .stage,.cstage{background:#fff}
