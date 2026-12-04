@@ -479,6 +479,8 @@ footer .copy{margin-top:0;padding:22px 0 30px;border-top:1px solid #ffffff1c;dis
 @media(max-width:960px){
  .hero{min-height:0;--sh:clamp(340px,46svh,400px)}
  .hero .hero-grid{align-content:start;grid-auto-rows:min-content;row-gap:0;gap:0}
+ .hero .hsl{bottom:calc(var(--sh)*.11)}
+ .hero .hcard{animation:hfloat 6.5s ease-in-out infinite}
  .hero .hcopy{display:contents}
  .hero .kick{order:1;justify-self:start}
  .hero h1{order:2;line-height:1.22;margin:12px 0 10px}
@@ -488,6 +490,12 @@ footer .copy{margin-top:0;padding:22px 0 30px;border-top:1px solid #ffffff1c;dis
  .hero .trust{order:5;margin:6px 0 0}
  .hero .cta{order:6;margin-top:22px}
 }
+/* tiras en celular: el palo acompaña todo el deslizamiento (se dibuja como fondo que scrollea con el contenido) */
+@media(max-width:960px){.hang:before{display:none}.hang{background:linear-gradient(#8a8f8d,#4a4f4d 45%,#232625) 0 40px/100% 12px no-repeat local}}
+@media(max-width:960px){.marquee{-webkit-mask:none;mask:none;position:relative;--mqb:#F4F4F1}.chero .marquee{--mqb:#fff}.marquee:after{content:"";position:absolute;inset:0;pointer-events:none;z-index:2;background:linear-gradient(90deg,var(--mqb) 0,transparent 9%,transparent 91%,var(--mqb) 100%)}.track{gap:56px;padding-right:56px;padding-left:20px}.track img{height:44px}.track img.t{height:62px}}
+@media(max-width:960px){.steps .step:last-child:nth-child(odd){grid-column:1/-1;justify-self:center;width:50%}}
+@keyframes hfloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+@media(max-width:600px){.svstage{place-items:center end;padding-right:16px}.svstage .ocard{justify-self:end}}
 /* ===== tarjetas blancas con marco punteado ===== */
 .dz{position:absolute;inset:12px;border:2px dashed #0B664F66;border-radius:22px;pointer-events:none;z-index:1}
 .slide .stage,.cstage{background:#fff}

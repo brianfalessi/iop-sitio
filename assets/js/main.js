@@ -48,6 +48,12 @@ $$('.chap[data-rail]').forEach(ch=>{const rail=$('.rail',ch),sl=$$('.slide',rail
 (function(){$$('.hang').forEach(h=>{const st=$$('.strip',h);st.forEach((x,i)=>x.style.setProperty('--dd',(i*.11).toFixed(2)+'s'));
  const io=new IntersectionObserver(e=>{if(e[0].isIntersecting){h.classList.add('go');io.disconnect()}},{threshold:.25});io.observe(h);
  if(!reduce&&matchMedia('(hover:hover)').matches){h.addEventListener('pointermove',e=>{st.forEach(x=>{const r=x.getBoundingClientRect(),dx=e.clientX-(r.left+r.width/2),f=Math.max(0,1-Math.abs(dx)/320);if(x.matches(':hover')){x.style.setProperty('--w',(Math.max(-1,Math.min(1,dx/(r.width/2)))*-7).toFixed(1)+'deg')}else x.style.setProperty('--w',(-Math.sign(dx)*f*9).toFixed(1)+'deg')})});h.addEventListener('pointerleave',()=>st.forEach(x=>x.style.setProperty('--w','0deg')))}})})();
+(function(){$$('.marquee .track').forEach(tr=>{tr.style.animation='none';tr.style.willChange='transform';let x=0,last=performance.now(),half=0,paused=false;
+ const measure=()=>{half=tr.scrollWidth/2};
+ const imgs=$$('img',tr);Promise.all(imgs.map(i=>i.decode?i.decode().catch(()=>{}):Promise.resolve())).then(measure);measure();addEventListener('resize',measure);addEventListener('load',measure);
+ const box=tr.parentElement;if(matchMedia('(hover:hover)').matches){box.addEventListener('pointerenter',()=>paused=true);box.addEventListener('pointerleave',()=>paused=false)}
+ function step(t){const dt=Math.min(60,t-last);last=t;if(!paused&&half>0){x-=dt*0.07;if(x<=-half)x+=half;tr.style.transform='translate3d('+x.toFixed(2)+'px,0,0)'}requestAnimationFrame(step)}
+ requestAnimationFrame(step)})})();
 const lb=$('#lb');$$('[data-full]').forEach(f=>f.addEventListener('click',e=>{if(e.target.closest('a'))return;const c=$('.lbc',lb);c.classList.toggle('tall',f.classList.contains('strip'));$('img',c).src=f.dataset.full;lb.classList.add('on')}));lb.onclick=e=>{if(!e.target.closest('.lbc')||e.target.closest('.lbc')&&0)lb.classList.remove('on')};lb.onclick=()=>lb.classList.remove('on');addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('on')});
 /* animación de marca (toque en celular) */
 $$('.ia').forEach(s=>s.addEventListener('touchstart',()=>s.classList.toggle('abierto'),{passive:true}));
