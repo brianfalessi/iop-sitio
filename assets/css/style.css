@@ -94,11 +94,6 @@ nav .btn{padding:11px 24px;color:#fff}
 .orbit img{position:relative;z-index:2;height:480px;width:auto;filter:drop-shadow(0 40px 40px #00000066);animation:float 7s ease-in-out infinite}
 /* proceso */
 .proc{background:var(--ink);color:#fff}.proc h2{color:#fff;margin-top:16px;max-width:700px}.proc .kick{color:#fff}
-.steps{position:relative;display:grid;grid-template-columns:repeat(5,1fr);margin-top:70px;border-top:1px solid #ffffff22}
-.steps:before{content:"";position:absolute;left:0;top:-2px;height:3px;width:100%;background:var(--green);transform:scaleX(var(--p,0));transform-origin:left}
-.step{padding:34px 26px 10px 0}.step:not(:first-child){padding-left:26px;border-left:1px solid #ffffff22}
-.step i{font:800 3.6rem/1 Montserrat;font-style:normal;color:transparent;-webkit-text-stroke:2px #ffffff55;display:block;margin-bottom:22px;transition:.3s}.step:hover i{color:var(--green);-webkit-text-stroke-color:var(--green)}
-.step b{font:800 1.12rem Montserrat;display:block;margin-bottom:8px}.step p{font-size:.92rem;color:#b9b9b9}
 /* servicios */
 .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:50px}
 .card{position:relative;border:2px solid var(--line);border-radius:var(--r);padding:44px 36px 48px;transition:.35s var(--ease);overflow:hidden;background:#fff}
@@ -513,6 +508,68 @@ body:not(.pp) #servicios .card:after,body:not(.pp) #servicios .card:before{backg
 /* Clientes: otras marcas */
 .cchips{background:var(--ink);color:#fff}.cchips h2,.cchips .kick{color:#fff}
 .cchips .chips b{border-color:#ffffff33;color:#fff}.cchips .chips b:hover{border-color:var(--green);background:var(--green);color:#fff}
+/* ===== PROCESO premium ===== */
+.proc{position:relative;overflow:hidden;background:radial-gradient(ellipse 90% 70% at 50% 0%,#14211d 0%,#101110 55%,#0c0d0c 100%)}
+.proc-bg{position:absolute;inset:0;pointer-events:none}
+.pg-grid{position:absolute;inset:0;background-image:linear-gradient(#ffffff09 1px,transparent 1px),linear-gradient(90deg,#ffffff09 1px,transparent 1px);background-size:58px 58px;-webkit-mask:radial-gradient(ellipse 75% 65% at 50% 45%,#000,transparent 82%);mask:radial-gradient(ellipse 75% 65% at 50% 45%,#000,transparent 82%)}
+.pg-glow{position:absolute;border-radius:50%;filter:blur(95px)}
+.pg-glow.g1{width:520px;height:520px;left:-150px;top:8%;background:#0B664F;opacity:.5;animation:drift1 16s ease-in-out infinite alternate}
+.pg-glow.g2{width:460px;height:460px;right:-140px;bottom:-60px;background:#0f8a6a;opacity:.3;animation:drift2 19s ease-in-out infinite alternate}
+.pg-mark{position:absolute;right:-60px;top:-30px;width:420px;opacity:.045}
+.proc .wrap{position:relative;z-index:1}
+.proc-head{text-align:center;max-width:780px;margin:0 auto}
+.proc-head h2{margin:16px auto 18px;max-width:760px}
+.proc-head p{color:#b7b7b2;font-size:1.12rem}
+.steps-wrap{position:relative;margin-top:84px}
+.rail-line{position:absolute;left:10%;right:10%;top:41px;height:3px;border-radius:3px;background:#ffffff1c}
+.rail-line i{position:absolute;inset:0;border-radius:3px;background:linear-gradient(90deg,#0B664F,#13a37d);box-shadow:0 0 20px #0B664Fcc;transform:scaleX(var(--p,0));transform-origin:left}
+.steps{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:20px}
+.step{display:flex;flex-direction:column;align-items:center;text-align:center}
+.s-node{position:relative;width:82px;height:82px;border-radius:50%;display:grid;place-items:center;background:#1d1f1e;border:2px solid #ffffff26;transition:transform .5s var(--ease),background .5s,border-color .5s,box-shadow .5s;z-index:2}
+.s-node:before{content:"";position:absolute;inset:-10px;border-radius:50%;border:1.5px dashed #ffffff26;animation:spin 26s linear infinite}
+.s-ico{width:34px;height:34px;fill:none;stroke:#fff;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.step.in .s-ico *{stroke-dasharray:100;animation:draw 1.3s var(--ease) calc(var(--i)*.14s + .25s) backwards}
+@keyframes draw{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
+.step.on .s-node{background:var(--green);border-color:#2f9a7c;box-shadow:0 0 0 8px #0B664F33,0 16px 44px #0B664F99}
+.s-body{position:relative;width:100%;margin-top:30px;padding:30px 18px 26px;border-radius:26px;border:1px solid #ffffff18;overflow:hidden;
+ background:radial-gradient(260px circle at var(--mx,50%) var(--my,0%),#0B664F55,transparent 62%),linear-gradient(#ffffff0e,#ffffff05);
+ transition:transform .5s var(--ease),border-color .4s,box-shadow .5s}
+.step:hover .s-body{transform:translateY(-6px);border-color:#0B664F;box-shadow:0 22px 50px #00000066}
+.step:hover .s-node{transform:translateY(-4px) scale(1.05)}
+.s-num{display:block;font:800 2.7rem/1 Montserrat;font-style:normal;color:transparent;-webkit-text-stroke:1.5px #ffffff3d;margin-bottom:14px;transition:.35s}
+.step:hover .s-num,.step.on .s-num{-webkit-text-stroke-color:#fff}
+.s-body b{display:block;font:800 1.15rem Montserrat;margin-bottom:8px;color:#fff}
+.s-body p{font-size:.92rem;line-height:1.55;color:#b9b9b4;margin:0 0 16px}
+.s-chip{display:inline-block;padding:6px 13px;border-radius:99px;background:var(--green);color:#fff;font:700 .68rem Montserrat;letter-spacing:.1em;text-transform:uppercase}
+@media(max-width:960px){
+ .steps-wrap{margin-top:56px}.rail-line{display:none}
+ .steps{grid-template-columns:repeat(2,minmax(0,1fr));gap:34px 14px}
+ .s-node{width:64px;height:64px}.s-ico{width:28px;height:28px}.s-node:before{inset:-8px}
+ .s-body{margin-top:22px;padding:22px 12px 20px}.s-num{font-size:2.1rem}.s-body b{font-size:1.02rem}.s-body p{font-size:.84rem}
+ .steps .step:last-child:nth-child(odd){grid-column:1/-1;justify-self:center;width:calc(50% - 7px)}
+ .pg-mark{width:260px;right:-50px}
+}
+/* ===== QUIÉNES SOMOS: lista con insignias ===== */
+.about .ticks{gap:12px}
+.about .ticks li{padding:14px 18px;border-radius:18px;background:#fff;box-shadow:inset 0 0 0 1.5px #e8e8e3;transition:transform .35s var(--ease),box-shadow .35s}
+.about .ticks li:hover{transform:translateX(6px);box-shadow:inset 0 0 0 1.5px var(--green),0 14px 30px #0b664f1f}
+.about .ticks li:before{width:34px;height:34px;border-radius:50%;clip-path:none;background:var(--green) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/17px no-repeat}
+/* ===== transiciones entre páginas ===== */
+@view-transition{navigation:auto}
+::view-transition-old(root){animation:vtout .32s ease both}
+::view-transition-new(root){animation:vtin .5s cubic-bezier(.2,.8,.2,1) both}
+@keyframes vtout{to{opacity:0;transform:translateY(-8px)}}
+@keyframes vtin{from{opacity:0;transform:translateY(12px)}}
+@media(prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
+/* ===== globo "Pedí tu cotización!" junto al botón de WhatsApp ===== */
+.wa-tip{position:fixed;right:98px;bottom:24px;height:60px;z-index:60;display:flex;align-items:center;background:#fff;border-radius:999px;padding:0 9px 0 24px;box-shadow:0 12px 28px #0003,inset 0 0 0 1px #0000000f;opacity:0;transform:translateX(16px) scale(.96);pointer-events:none;transition:opacity .45s ease,transform .55s var(--ease)}
+.wa-tip.shown{opacity:1;transform:none;pointer-events:auto}
+.wa-tip:after{content:"";position:absolute;right:-6px;top:50%;width:14px;height:14px;background:#fff;border-radius:3px;transform:translateY(-50%) rotate(45deg);box-shadow:3px -3px 6px #0000000d}
+.wa-tip-t{position:relative;z-index:1;font:800 .92rem Montserrat;color:var(--ink);white-space:nowrap;padding-right:12px}
+.wa-tip-x{position:relative;z-index:1;width:30px;height:30px;border:0;border-radius:50%;background:#f0f0ec;color:#555;font:700 1.15rem/1 Montserrat;cursor:pointer;display:grid;place-items:center;padding:0 0 2px;transition:background .2s,color .2s}
+.wa-tip-x:hover{background:var(--ink);color:#fff}
+@media(max-width:480px){.wa-tip{right:90px;bottom:20px;height:56px;padding-left:18px}.wa-tip-t{font-size:.84rem}.wa{right:20px!important;bottom:20px!important}}
+.steps{align-items:stretch}.step{height:100%}.s-body{flex:1;display:flex;flex-direction:column;align-items:center}.s-chip{margin-top:auto}
 /* ===== tarjetas blancas con marco punteado ===== */
 .dz{position:absolute;inset:12px;border:2px dashed #0B664F66;border-radius:22px;pointer-events:none;z-index:1}
 .slide .stage,.cstage{background:#fff}
@@ -535,7 +592,7 @@ body:not(.pp) #servicios .card:after,body:not(.pp) #servicios .card:before{backg
  .chap-head{flex-wrap:wrap}.chap-head .no{font-size:4rem}.ctrl{display:none}
  .hang{overflow-x:auto;justify-content:flex-start;gap:20px;padding-bottom:20px}.strip{flex:none;width:90px}.strip img{height:380px}.hang-wrap{border-radius:28px}
  .orbit{height:440px}.orbit img{height:360px}.orbit .ring{width:320px;height:320px}.orbit .ring.b{width:410px;height:410px}
- .steps{grid-template-columns:1fr 1fr}.step{padding:26px 20px 10px 0!important;border-left:0!important;border-bottom:1px solid #ffffff22}
+ .steps{grid-template-columns:1fr 1fr}
  .cards{grid-template-columns:minmax(0,1fr)}.foot{grid-template-columns:minmax(0,1fr)}
  .burger{display:block}nav{position:absolute;top:82px;left:0;right:0;background:#fff;flex-direction:column;align-items:flex-start;padding:26px 26px 32px;gap:22px;border-bottom:1px solid var(--line);display:none}nav.open{display:flex}form{padding:28px}
 }

@@ -5,7 +5,7 @@ const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const hd=$('header'),bar=$('#bar');let tick=false;
 function onScroll(){const y=scrollY,h=document.documentElement.scrollHeight-innerHeight;hd.classList.toggle('sc',y>20);bar.style.transform=`scaleX(${h?y/h:0})`;
  $$('[data-px]').forEach(el=>{const r=el.getBoundingClientRect();if(r.bottom<-200||r.top>innerHeight+200)return;const c=(r.top+r.height/2-innerHeight/2);el.style.transform=`translate3d(0,${(-c*parseFloat(el.dataset.px)).toFixed(1)}px,0)`});
- const st=$('.steps');if(st){const r=st.getBoundingClientRect();st.style.setProperty('--p',Math.min(1,Math.max(0,(innerHeight*.85-r.top)/(r.height+innerHeight*.2))).toFixed(3))}
+ const sw=$('.steps-wrap');if(sw){const r=sw.getBoundingClientRect(),pp=Math.min(1,Math.max(0,(innerHeight*.92-r.top)/(r.height+innerHeight*.1)));sw.style.setProperty('--p',pp.toFixed(3));$$('.step',sw).forEach((x,i)=>x.classList.toggle('on',pp>=(i+.35)/5))}
  tick=false}
 addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(onScroll)}},{passive:true});onScroll();
 /* menú */
@@ -54,6 +54,11 @@ $$('.chap[data-rail]').forEach(ch=>{const rail=$('.rail',ch),sl=$$('.slide',rail
  const box=tr.parentElement;if(matchMedia('(hover:hover)').matches){box.addEventListener('pointerenter',()=>paused=true);box.addEventListener('pointerleave',()=>paused=false)}
  function step(t){const dt=Math.min(60,t-last);last=t;if(!paused&&half>0){x-=dt*0.07;if(x<=-half)x+=half;tr.style.transform='translate3d('+x.toFixed(2)+'px,0,0)'}requestAnimationFrame(step)}
  requestAnimationFrame(step)})})();
+$$('.s-body').forEach(b=>b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();b.style.setProperty('--mx',(e.clientX-r.left)+'px');b.style.setProperty('--my',(e.clientY-r.top)+'px')}));
+(function(){const t=$('#wa-tip');if(!t)return;let off=false;try{off=sessionStorage.getItem('iopTip')==='1'}catch(e){}
+ if(off){t.remove();return}
+ setTimeout(()=>t.classList.add('shown'),1800);
+ $('.wa-tip-x',t).addEventListener('click',()=>{t.classList.remove('shown');setTimeout(()=>t.remove(),550);try{sessionStorage.setItem('iopTip','1')}catch(e){}})})();
 const lb=$('#lb');$$('[data-full]').forEach(f=>f.addEventListener('click',e=>{if(e.target.closest('a'))return;const c=$('.lbc',lb);c.classList.toggle('tall',f.classList.contains('strip'));$('img',c).src=f.dataset.full;lb.classList.add('on')}));lb.onclick=e=>{if(!e.target.closest('.lbc')||e.target.closest('.lbc')&&0)lb.classList.remove('on')};lb.onclick=()=>lb.classList.remove('on');addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('on')});
 /* animación de marca (toque en celular) */
 $$('.ia').forEach(s=>s.addEventListener('touchstart',()=>s.classList.toggle('abierto'),{passive:true}));
