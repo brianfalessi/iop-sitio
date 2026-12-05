@@ -746,6 +746,23 @@ body:not(.pp) #servicios .card:after,body:not(.pp) #servicios .card:before{backg
  form#f textarea{height:clamp(62px,10.5svh,140px);min-height:0}
  form#f .btn{padding:clamp(10px,2svh,17px) 28px}
 }
+/* ===== premium: progreso, brillo del hero, títulos animados, condiciones ===== */
+.spb{position:fixed;left:0;top:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,#0B664F,#3fd9a8);z-index:90;pointer-events:none}
+.hmx{position:absolute;inset:0;pointer-events:none;z-index:0;mix-blend-mode:screen;background:radial-gradient(560px circle at var(--mx,72%) var(--my,40%),#3fd9a82e,transparent 62%);transition:opacity .4s}
+.sx{display:inline-block}.sx>i{display:inline-block;font-style:normal;opacity:0;transform:translateY(.45em);filter:blur(6px);transition:opacity .7s var(--ease),transform .85s var(--ease),filter .7s;transition-delay:calc(var(--i)*55ms)}
+.in .sx>i{opacity:1;transform:none;filter:none}
+@media(prefers-reduced-motion:reduce){.sx>i{opacity:1;transform:none;filter:none;transition:none}}
+.pmin{display:inline-block;margin-top:8px;font:800 .66rem Montserrat;letter-spacing:.12em;text-transform:uppercase;color:var(--green);background:#0B664F14;border-radius:999px;padding:6px 12px}
+.scond{background:var(--ink);color:#fff}.scond h2,.scond .kick{color:#fff}.cpay{margin-top:10px;color:#ffffffc4;font-weight:600}
+.cgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:clamp(18px,4svh,44px)}
+.cn{position:relative;overflow:hidden;border:1px solid #ffffff24;border-radius:24px;padding:clamp(18px,3.4svh,34px) 22px;background:linear-gradient(160deg,#ffffff10,#ffffff03);text-align:center;transition:transform .4s var(--ease),border-color .3s}
+.cn:before{content:"";position:absolute;left:22px;right:22px;top:0;height:3px;border-radius:0 0 4px 4px;background:var(--green)}
+.cn:hover{transform:translateY(-6px);border-color:#0B664F}
+.cn b{display:block;font:800 clamp(1.3rem,min(2.6vw,4.4svh),2.2rem) Montserrat;color:#fff;line-height:1.1}
+.cn h3{font:800 .74rem Montserrat;letter-spacing:.14em;text-transform:uppercase;margin:12px 0 8px;color:#fff;opacity:.85}
+.cn p{color:#ffffffbd;font-size:clamp(.82rem,1.9svh,.92rem);line-height:1.5}
+@media(max-width:960px){.cgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.cgrid{grid-template-columns:minmax(0,1fr)}}
 /* ===== tarjetas blancas con marco punteado ===== */
 .dz{position:absolute;inset:12px;border:2px dashed #0B664F66;border-radius:22px;pointer-events:none;z-index:1}
 .slide .stage,.cstage{background:#fff}
