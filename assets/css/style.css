@@ -260,7 +260,7 @@ nav a.act:not(.btn):after{transform:scaleX(1)}
 .slide figcaption{align-items:center}
 .cot{background:#fff}.cot .wrap{display:grid;grid-template-columns:1fr 1.1fr;gap:70px;align-items:start}
 .cot h2{margin:18px 0 20px}.cot p{color:var(--mut);font-size:1.08rem;max-width:480px}
-.qlist{list-style:none;padding:0;margin-top:28px;display:grid;gap:12px}.qlist li{display:flex;gap:14px;align-items:center;font-weight:600}.qlist li:before{content:"";width:11px;height:26px;background:var(--green);clip-path:polygon(0 0,100% 0,78% 100%,22% 100%)}
+.qlist{list-style:none;padding:0;margin-top:28px;display:grid;gap:12px}.qlist li{display:block;position:relative;padding-left:32px;font-weight:600;line-height:1.4}.qlist li:before{content:"";position:absolute;left:0;top:calc(.7em - 12px);width:8px;height:24px;background:url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%22-11.28%2018.00%2042.56%20128.60%22%3E%3Cpath%20fill=%22%230B664F%22%20d=%22M-9.94,27.68%20A8.51,8.51%200%200%201%20-1.51,18.00%20L21.51,18.00%20A8.51,8.51%200%200%201%2029.94,27.68%20L20.75,93.96%20A8.51,8.51%200%200%201%2012.31,101.30%20L7.69,101.30%20A8.51,8.51%200%200%201%20-0.75,93.96%20Z%22/%3E%3Ccircle%20fill=%22%230B664F%22%20cx=%2210.00%22%20cy=%22127.14%22%20r=%2219.46%22/%3E%3C/svg%3E") center/contain no-repeat}
 #cot{background:var(--paper);border-radius:28px;padding:40px;display:grid;gap:8px}
 #cot label{font:700 .74rem Montserrat;letter-spacing:.12em;text-transform:uppercase;color:var(--green);margin-top:10px}
 #cot input,#cot select,#cot textarea{width:100%;padding:16px 18px;border:2px solid transparent;border-radius:14px;font:inherit;background:#fff;transition:border-color .2s}
@@ -503,7 +503,7 @@ body:not(.pp) #servicios .card:hover p{color:#e3f4ec}
 body:not(.pp) #servicios .card:after,body:not(.pp) #servicios .card:before{background:#fff}
 /* Productos: cotizador */
 .cot{background:var(--ink);color:#fff}.cot h2,.cot .kick{color:#fff}.cot p{color:#cfcfca}
-.cot .qlist li{color:#fff}.cot .qlist li:before{background:#fff}
+.cot .qlist li{color:#fff}.cot .qlist li:before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%22-11.28%2018.00%2042.56%20128.60%22%3E%3Cpath%20fill=%22%2334c796%22%20d=%22M-9.94,27.68%20A8.51,8.51%200%200%201%20-1.51,18.00%20L21.51,18.00%20A8.51,8.51%200%200%201%2029.94,27.68%20L20.75,93.96%20A8.51,8.51%200%200%201%2012.31,101.30%20L7.69,101.30%20A8.51,8.51%200%200%201%20-0.75,93.96%20Z%22/%3E%3Ccircle%20fill=%22%2334c796%22%20cx=%2210.00%22%20cy=%22127.14%22%20r=%2219.46%22/%3E%3C/svg%3E")}
 #cot{color:var(--ink)}
 /* Clientes: otras marcas */
 .cchips{background:var(--ink);color:#fff}.cchips h2,.cchips .kick{color:#fff}
@@ -749,12 +749,12 @@ body:not(.pp) #servicios .card:after,body:not(.pp) #servicios .card:before{backg
 .pmin{display:inline-block;margin-top:8px;font:800 .66rem Montserrat;letter-spacing:.12em;text-transform:uppercase;color:var(--green);background:#0B664F14;border-radius:999px;padding:6px 12px}
 .scond{background:var(--ink);color:#fff}.scond h2,.scond .kick{color:#fff}.cpay{margin-top:10px;color:#ffffffc4;font-weight:600}
 .cgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:clamp(18px,4svh,44px)}
-.cn{position:relative;overflow:hidden;border:1px solid #ffffff24;border-radius:24px;padding:clamp(18px,3.4svh,34px) 22px;background:linear-gradient(160deg,#ffffff10,#ffffff03);text-align:center;transition:transform .4s var(--ease),border-color .3s}
-.cn:before{content:"";position:absolute;left:22px;right:22px;top:0;height:3px;border-radius:0 0 4px 4px;background:var(--green)}
-.cn:hover{transform:translateY(-6px);border-color:#0B664F}
-.cn b{display:block;font:800 clamp(1.3rem,min(2.6vw,4.4svh),2.2rem) Montserrat;color:#fff;line-height:1.1}
-.cn h3{font:800 .74rem Montserrat;letter-spacing:.14em;text-transform:uppercase;margin:12px 0 8px;color:#fff;opacity:.85}
-.cn p{color:#ffffffbd;font-size:clamp(.82rem,1.9svh,.92rem);line-height:1.5}
+.cnd{position:relative;overflow:hidden;border:1px solid #ffffff24;border-radius:24px;padding:clamp(18px,3.4svh,34px) 22px;background:linear-gradient(160deg,#ffffff10,#ffffff03);text-align:center;transition:transform .4s var(--ease),border-color .3s}
+.cnd:before{content:"";position:absolute;left:22px;right:22px;top:0;height:3px;border-radius:0 0 4px 4px;background:var(--green)}
+.cnd:hover{transform:translateY(-6px);border-color:#0B664F}
+.cnd b{display:block;font:800 clamp(1.3rem,min(2.6vw,4.4svh),2.2rem) Montserrat;color:#fff;line-height:1.1}
+.cnd h3{font:800 .74rem Montserrat;letter-spacing:.14em;text-transform:uppercase;margin:12px 0 8px;color:#fff;opacity:.85}
+.cnd p{color:#ffffffbd;font-size:clamp(.82rem,1.9svh,.92rem);line-height:1.5}
 @media(max-width:960px){.cgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:480px){.cgrid{grid-template-columns:minmax(0,1fr)}}
 /* ===== premium 2: intro, cursor, inclinación, cortinas ===== */
