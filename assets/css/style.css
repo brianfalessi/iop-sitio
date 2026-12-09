@@ -768,6 +768,11 @@ body:not(.pp) #servicios .card:after,body:not(.pp) #servicios .card:before{backg
 .arr b:nth-child(2){animation-delay:.2s}.arr b:nth-child(3){animation-delay:.4s}
 @keyframes arrw{0%,100%{opacity:.25;translate:0 0}50%{opacity:1;translate:4px 0}}
 @media(prefers-reduced-motion:reduce){.arr b{animation:none;opacity:.8}}
+.arr.l{margin:0 10px 0 0}
+.arr.l b{margin-left:0;margin-right:-2px;transform:rotate(-135deg);animation-name:arrwl}
+.arr.l b:nth-child(1){animation-delay:.4s}.arr.l b:nth-child(2){animation-delay:.2s}.arr.l b:nth-child(3){animation-delay:0s}
+@keyframes arrwl{0%,100%{opacity:.25;translate:0 0}50%{opacity:1;translate:-4px 0}}
+@media(hover:none),(max-width:960px){.hint-s i{display:none}}
 /* ===== premium 2: intro, cursor, inclinación, cortinas ===== */
 .rip{position:fixed;width:16px;height:16px;margin:-8px 0 0 -8px;border:2px solid #0B664F;border-radius:50%;pointer-events:none;z-index:95;animation:ripple .75s cubic-bezier(.2,.7,.2,1) forwards}.rip.dk{border-color:#3fd9a8}@keyframes ripple{0%{transform:scale(.4);opacity:.95}100%{transform:scale(5.2);opacity:0}}
 .collage .cc{clip-path:inset(0 0 100% 0);transition:clip-path 1.1s cubic-bezier(.77,0,.18,1)}
